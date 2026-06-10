@@ -83,5 +83,12 @@ Social Learning Features
 Institution-Level Reporting Dashboard
 Expanded Environmental Learning Content
 
+Technology stack :
+Frontend: React.js, HTML5, CSS3, JavaScript
+Backend: Flask (Python), REST APIs
+Database: PostgreSQL
+Tools: GitHub, VS Code, Postman
+Deployment: Cloud-Based Infrastructure
+
 License :
 This project was developed as part of the Bachelor of Technology (Information Science and Engineering) program and is intended for educational and research purposes.
