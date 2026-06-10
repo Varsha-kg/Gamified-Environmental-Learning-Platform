@@ -1,0 +1,354 @@
+index.html ------------------------------                                                                                                                                                                                                        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLearn - Play & Learn Environmental Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Background Animation Elements -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Audio Elements -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" preload="auto"></audio>
+    <audio id="coinSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" preload="auto"></audio>
+    
+    <!-- Game Overlay -->
+    <div class="game-overlay" id="gameOverlay">
+        <div class="overlay-content" id="overlayContent"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="game-header">
+            <div class="logo-section">
+                <div class="logo animate__animated animate__pulse animate__infinite" id="mainLogo">
+                    <i class="fas fa-leaf"></i>
+                    <span>EcoLearn</span>
+            </div>
+            
+            <div class="user-stats">
+                <div class="stat-box">
+                    <i class="fas fa-coins"></i>
+                    <span id="coin-counter">1500</span>
+                    <p>Eco-Coins</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-trophy"></i>
+                    <span id="level-counter">5</span>
+                    <p>Level</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-medal"></i>
+                    <span id="badge-counter">12</span>
+                    <p>Badges</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-heart"></i>
+                    <span id="health-counter">3</span>
+                    <p>Lives</p>
+                </div>
+                <div class="user-avatar">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Student" alt="Avatar" id="userAvatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="game-content">
+            <!-- Left Panel - Project Info -->
+            <div class="left-panel">
+                <div class="mission-card animate__animated animate__fadeInLeft">
+                    <h2 class="card-title">
+                        <i class="fas fa-bullseye"></i> Mission Brief
+                    </h2>
+                    <div class="card-content">
+                        <h3>Play & Learn Environment</h3>
+                        <p>Learn through interactive games and quizzes. Earn coins, unlock badges!</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="games-played">0</div>
+                                <div class="stat-label">Games Played</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="correct-answers">0</div>
+                                <div class="stat-label">Correct Answers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="streak-counter">0</div>
+                                <div class="stat-label">Current Streak</div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-section">
+                            <h4><i class="fas fa-trophy"></i> Recent Achievements</h4>
+                            <div class="achievements-list" id="achievementsList">
+                                <div class="achievement">First Quiz Complete!</div>
+                                <div class="achievement">Recycled 10 items</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i> Learning Journey
+                    </h2>
+                    <div class="progress-track">
+                        <div class="progress-step completed" data-level="1">
+                            <div class="step-icon">🌱</div>
+                            <div class="step-label">Climate Basics</div>
+                        </div>
+                        <div class="progress-step completed" data-level="2">
+                            <div class="step-icon">🌍</div>
+                            <div class="step-label">Eco Systems</div>
+                        </div>
+                        <div class="progress-step active" data-level="3">
+                            <div class="step-icon">☀️</div>
+                            <div class="step-label">Energy</div>
+                        </div>
+                        <div class="progress-step" data-level="4">
+                            <div class="step-icon">♻️</div>
+                            <div class="step-label">Recycling</div>
+                        </div>
+                        <div class="progress-step" data-level="5">
+                            <div class="step-icon">🌳</div>
+                            <div class="step-label">Forests</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="learningProgress" style="width: 40%"></div>
+                    </div>
+                    <button class="level-up-btn" id="levelUpBtn">
+                        <i class="fas fa-arrow-up"></i> Level Up!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Interactive Games -->
+            <div class="center-panel">
+                <div class="game-dashboard animate__animated animate__zoomIn">
+                    <h1 class="game-title">
+                        <span class="title-part">ECO</span>
+                        <span class="title-part">PLAY</span>
+                        <span class="title-sub">Interactive Learning Games</span>
+                    </h1>
+                    
+                    <!-- Game Selection -->
+                    <div class="game-selection">
+                        <div class="game-card" data-game="quiz">
+                            <div class="game-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>Quick Quiz</h3>
+                            <p>Test your knowledge</p>
+                            <div class="game-difficulty">
+                                <span class="difficulty-dot easy"></span>
+                                <span class="difficulty-dot medium"></span>
+                                <span class="difficulty-dot hard"></span>
+                            </div>
+                            <button class="play-btn" data-game="quiz">Play Now</button>
+                        </div>
+                        
+                        <div class="game-card" data-game="recycle">
+                            <div class="game-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3>Recycle Sort</h3>
+                            <p>Sort waste correctly</p>
+                            <div class="game-difficulty">
+                                <span class="difficulty-dot easy"></span>
+                                <span class="difficulty-dot medium"></span>
+                            </div>
+                            <button class="play-btn" data-game="recycle">Play Now</button>
+                        </div>
+                        
+                        <div class="game-card" data-game="match">
+                            <div class="game-icon">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <h3>Eco Match</h3>
+                            <p>Match environmental terms</p>
+                            <div class="game-difficulty">
+                                <span class="difficulty-dot easy"></span>
+                                <span class="difficulty-dot medium"></span>
+                                <span class="difficulty-dot hard"></span>
+                            </div>
+                            <button class="play-btn" data-game="match">Play Now</button>
+                        </div>
+                        
+                        <div class="game-card" data-game="trivia">
+                            <div class="game-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3>Eco Trivia</h3>
+                            <p>Fun facts challenge</p>
+                            <div class="game-difficulty">
+                                <span class="difficulty-dot medium"></span>
+                                <span class="difficulty-dot hard"></span>
+                            </div>
+                            <button class="play-btn" data-game="trivia">Play Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Active Game Area -->
+                    <div class="active-game-area" id="activeGameArea">
+                        <div class="game-header-bar">
+                            <h3 id="currentGameTitle">Select a Game to Play</h3>
+                            <div class="game-stats">
+                                <span>Score: <span id="gameScore">0</span></span>
+                                <span>Time: <span id="gameTimer">60</span>s</span>
+                                <span>Lives: <span id="gameLives">3</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-content-area" id="gameContent">
+                            <div class="welcome-message">
+                                <h2>🎮 Welcome to EcoLearn Games!</h2>
+                                <p>Select a game from above to start playing. Earn coins, unlock achievements, and learn about the environment!</p>
+                                <div class="game-instructions">
+                                    <div class="instruction">
+                                        <i class="fas fa-brain"></i>
+                                        <h4>Quick Quiz</h4>
+                                        <p>Answer multiple-choice questions about environmental science</p>
+                                    </div>
+                                    <div class="instruction">
+                                        <i class="fas fa-recycle"></i>
+                                        <h4>Recycle Sort</h4>
+                                        <p>Drag items to correct recycling bins before time runs out</p>
+                                    </div>
+                                    <div class="instruction">
+                                        <i class="fas fa-puzzle-piece"></i>
+                                        <h4>Eco Match</h4>
+                                        <p>Match environmental terms with their definitions</p>
+                                    </div>
+                                    <div class="instruction">
+                                        <i class="fas fa-question-circle"></i>
+                                        <h4>Eco Trivia</h4>
+                                        <p>Test your knowledge with fun environmental trivia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-controls-bar">
+                            <button class="game-control-btn" id="pauseGame">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="game-control-btn" id="hintBtn">
+                                <i class="fas fa-lightbulb"></i> Hint (50 coins)
+                            </button>
+                            <button class="game-control-btn" id="restartGame">
+                                <i class="fas fa-redo"></i> Restart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Badges & Leaderboard -->
+            <div class="right-panel">
+                <div class="badges-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-shield-alt"></i> Badges & Achievements
+                    </h2>
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- Badges will be populated by JS -->
+                    </div>
+                </div>
+                <div class="leaderboard-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-trophy"></i> Today's Top Players
+                    </h2>
+                    <div class="leaderboard-list" id="leaderboardList">
+                        <!-- Leaderboard will be populated by JS -->
+                    </div>
+                    <button class="refresh-btn" id="refreshLeaderboard">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="shop-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-store"></i> Eco Shop
+                    </h2>
+                    <div class="shop-items">
+                        <div class="shop-item" data-item="hint">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Hint Pack</span>
+                            <span class="item-price">100 coins</span>
+                            <button class="buy-btn" data-item="hint">Buy</button>
+                        </div>
+                        <div class="shop-item" data-item="life">
+                            <i class="fas fa-heart"></i>
+                            <span>Extra Life</span>
+                            <span class="item-price">200 coins</span>
+                            <button class="buy-btn" data-item="life">Buy</button>
+                        </div>
+                        <div class="shop-item" data-item="time">
+                            <i class="fas fa-clock"></i>
+                            <span>Time Boost</span>
+                            <span class="item-price">150 coins</span>
+                            <button class="buy-btn" data-item="time">Buy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="game-footer">
+            <div class="footer-info">
+            </div>
+            <div class="game-info">
+                <button class="info-btn" id="howToPlay">
+                    <i class="fas fa-question-circle"></i> How to Play
+                </button>
+                <button class="info-btn" id="viewStats">
+                    <i class="fas fa-chart-bar"></i> View Stats
+                </button>
+                <button class="info-btn" id="resetProgress">
+                    <i class="fas fa-undo"></i> Reset Progress
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Game Modals -->
+    <div class="game-modal" id="quizModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-brain"></i> Environmental Quiz</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="quizBody">
+                <!-- Quiz content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="game-modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="resultTitle">Game Results</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="resultBody">
+                <!-- Results will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
